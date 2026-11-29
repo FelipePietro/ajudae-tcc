@@ -29,7 +29,8 @@ class IntegratedNavigationTest extends TestCase
     public function test_event_pages_expose_only_published_public_fields(): void
     {
         DB::statement('CREATE TABLE evento (evento_id INTEGER PRIMARY KEY, nm_evento TEXT, descricao_evento TEXT, cidade_evento TEXT, uf_evento TEXT, modalidade_evento TEXT, status_evento TEXT, logradouro_evento TEXT)');
-        DB::statement('CREATE TABLE agenda (agenda_id INTEGER PRIMARY KEY, evento_id INTEGER NOT NULL)');
+        DB::statement('CREATE TABLE agenda (agenda_id INTEGER PRIMARY KEY, evento_id INTEGER NOT NULL, data_inicio DATETIME, data_fim DATETIME, vagas_agenda INTEGER, status_ativo TEXT)');
+        DB::statement('CREATE TABLE p_ag_inscreve (pessoa_id INTEGER, agenda_id INTEGER, status_inscricao TEXT)');
         $this->get('/feed')->assertOk()
             ->assertSeeInOrder(['Encontre eventos', 'busca-eventos', 'btn-filtros', 'filtro-categoria', 'filtro-cidade', 'painel-filtros', 'filtro-modalidade', 'lista-eventos'], false)
             ->assertSee('Nenhum evento publicado está disponível no momento.')
@@ -41,7 +42,15 @@ class IntegratedNavigationTest extends TestCase
             ['evento_id' => 3, 'nm_evento' => 'Oficina remota', 'descricao_evento' => '', 'cidade_evento' => 'São Paulo', 'uf_evento' => 'SP', 'modalidade_evento' => 'online', 'status_evento' => 'ativo', 'logradouro_evento' => 'Endereço reservado'],
             ['evento_id' => 4, 'nm_evento' => 'Registro legado sem Agenda', 'descricao_evento' => '', 'cidade_evento' => 'Guarulhos', 'uf_evento' => 'SP', 'modalidade_evento' => 'online', 'status_evento' => 'ativo', 'logradouro_evento' => ''],
         ]);
-        DB::table('agenda')->insert([['evento_id' => 1], ['evento_id' => 3]]);
+        foreach ([1, 3] as $eventoId) {
+            DB::table('agenda')->insert([
+                'evento_id' => $eventoId,
+                'data_inicio' => now()->addDay(),
+                'data_fim' => now()->addDay()->addHour(),
+                'vagas_agenda' => 5,
+                'status_ativo' => 'ativo',
+            ]);
+        }
 
         $this->get('/feed?contexto=administrador&visao=revisao')->assertOk()
             ->assertSee('Mutirão publicado')->assertSee('Oficina remota')->assertDontSee('Evento em revisão')->assertDontSee('Registro legado sem Agenda')
@@ -83,11 +92,11 @@ class IntegratedNavigationTest extends TestCase
     public function test_person_profile_ignores_persona_and_public_profile_selectors(): void
     {
         DB::statement('CREATE TABLE habilidade (habilidade_id INTEGER PRIMARY KEY, nome_habilidade TEXT)');
-        DB::statement('CREATE TABLE habilidade_pessoa (habilidade_id INTEGER, pessoa_id INTEGER)');
+        DB::statement('CREATE TABLE habilidade_pessoa (habilidade_id INTEGER, pessoa_id INTEGER, nivel_habilidade INTEGER)');
         DB::statement('CREATE TABLE causa (causa_id INTEGER PRIMARY KEY, nome_causa TEXT)');
         DB::statement('CREATE TABLE causa_pessoa (causa_id INTEGER, pessoa_id INTEGER)');
         DB::statement('CREATE TABLE recurso (recurso_id INTEGER PRIMARY KEY, nome_recurso TEXT)');
-        DB::statement('CREATE TABLE pessoa_recurso (recurso_id INTEGER, pessoa_id INTEGER)');
+        DB::statement('CREATE TABLE pessoa_recurso (recurso_id INTEGER, pessoa_id INTEGER, detalhes_recurso TEXT)');
         DB::table('causa')->insert(['causa_id' => 11, 'nome_causa' => 'Educação']);
         DB::table('causa_pessoa')->insert(['causa_id' => 11, 'pessoa_id' => 42]);
 
@@ -121,7 +130,8 @@ class IntegratedNavigationTest extends TestCase
             ->assertDontSee('href="'.route('conta').'"', false);
         $this->get('/perfil/editar?pessoa=999')->assertOk()->assertViewIs('perfil.editar-perfil')
             ->assertSee('titular@example.test')->assertDontSee('marcador-cpf');
-        $this->get('/perfil/preferencias')->assertOk()->assertSee('Educação');
+        $this->get('/perfil/preferencias')->assertOk()->assertSee('data-preferences-manager', false);
+        $this->getJson('/conta/pessoa/preferencias')->assertOk()->assertJsonPath('data.causas.0.nome_causa', 'Educação');
         $this->get('/minhas-participacoes')->assertOk()->assertViewIs('participacoes.pessoal');
         $this->get('/meus-certificados')->assertOk()->assertViewIs('certificados.lista')
             ->assertDontSee('data-certificate-fixture', false);
@@ -207,6 +217,10 @@ class IntegratedNavigationTest extends TestCase
 
     public function test_public_profiles_keep_public_projection_and_recheck_eligibility(): void
     {
+        DB::statement('CREATE TABLE habilidade (habilidade_id INTEGER PRIMARY KEY, nome_habilidade TEXT)');
+        DB::statement('CREATE TABLE habilidade_pessoa (habilidade_id INTEGER, pessoa_id INTEGER, nivel_habilidade INTEGER)');
+        DB::table('habilidade')->insert(['habilidade_id' => 1, 'nome_habilidade' => 'Mediação']);
+        DB::table('habilidade_pessoa')->insert(['habilidade_id' => 1, 'pessoa_id' => 42, 'nivel_habilidade' => 3]);
         DB::statement('CREATE TABLE pessoa (pessoa_id INTEGER PRIMARY KEY, nm_pessoa TEXT, role_pessoa TEXT, status_validacao TEXT, xp_pessoa INTEGER, login_pessoa TEXT, email_pessoa TEXT, exclusao_pendente BOOLEAN)');
         DB::statement('CREATE TABLE ong (ong_id INTEGER PRIMARY KEY, nome_fantasia TEXT, descricao_ong TEXT, status_ong TEXT, cidade_ong TEXT, uf_ong TEXT, login_ong TEXT, email_ong TEXT, exclusao_pendente BOOLEAN)');
         DB::table('pessoa')->insert([
@@ -222,7 +236,8 @@ class IntegratedNavigationTest extends TestCase
 
         $this->get('/pessoas/42/perfil?contexto=administrador&visao=master')->assertOk()
             ->assertViewIs('perfil.index-perfil')->assertSee('Pessoa Pública Sintética')
-            ->assertSee('200 XP')->assertDontSee('privado@example.test')->assertDontSee('Meu cadastro');
+            ->assertSee('200 XP')->assertSee('Mediação')
+            ->assertDontSee('privado@example.test')->assertDontSee('Meu cadastro');
         $this->get('/ongs/7/perfil?contexto=ong')->assertOk()->assertViewIs('ong.perfil_ong')
             ->assertSee('ONG Pública Sintética')->assertSee('Atividade comunitária.')
             ->assertDontSee('privado@example.test')->assertDontSee('Criar primeiro evento');

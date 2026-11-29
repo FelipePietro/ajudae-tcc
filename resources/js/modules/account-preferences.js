@@ -25,6 +25,33 @@ function showMessage(element, text, type = 'info') {
     element.className = `account-feedback account-feedback--${type}`;
 }
 
+function preferenceItem(name, removeAttribute, id, secondaryClass, secondaryText) {
+    const item = document.createElement('div');
+    item.className = 'preference-item';
+
+    const label = document.createElement('span');
+    label.className = 'preference-name';
+    label.textContent = name;
+    item.append(label);
+
+    if (secondaryText) {
+        const information = document.createElement('span');
+        information.className = secondaryClass;
+        information.textContent = secondaryText;
+        item.append(information);
+    }
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'preference-remove';
+    remove.setAttribute(removeAttribute, id);
+    remove.setAttribute('aria-label', `Remover ${name}`);
+    remove.textContent = '×';
+    item.append(remove);
+
+    return item;
+}
+
 /**
  * Inicializa gerenciamento de habilidades
  */
@@ -83,14 +110,8 @@ function initializeSkills(root) {
         }
 
         for (const skill of currentSkills) {
-            const item = document.createElement('div');
-            item.className = 'preference-item';
-            item.innerHTML = `
-                <span class="preference-name">${skill.nome_habilidade}</span>
-                <span class="preference-level">Nível ${skill.pivot?.nivel_habilidade || skill.nivel_habilidade || '—'}</span>
-                <button type="button" class="preference-remove" data-remove-skill="${skill.habilidade_id}" aria-label="Remover ${skill.nome_habilidade}">×</button>
-            `;
-            list.appendChild(item);
+            const level = skill.pivot?.nivel_habilidade || skill.nivel_habilidade || '—';
+            list.append(preferenceItem(skill.nome_habilidade, 'data-remove-skill', skill.habilidade_id, 'preference-level', `Nível ${level}`));
         }
 
         // Adiciona eventos de remoção
@@ -224,15 +245,8 @@ function initializeResources(root) {
         }
 
         for (const resource of currentResources) {
-            const item = document.createElement('div');
-            item.className = 'preference-item';
             const details = resource.pivot?.detalhes_recurso || resource.detalhes_recurso || '';
-            item.innerHTML = `
-                <span class="preference-name">${resource.nome_recurso}</span>
-                ${details ? `<span class="preference-details">${details}</span>` : ''}
-                <button type="button" class="preference-remove" data-remove-resource="${resource.recurso_id}" aria-label="Remover ${resource.nome_recurso}">×</button>
-            `;
-            list.appendChild(item);
+            list.append(preferenceItem(resource.nome_recurso, 'data-remove-resource', resource.recurso_id, 'preference-details', details));
         }
 
         list.querySelectorAll('[data-remove-resource]').forEach(button => {
@@ -362,13 +376,7 @@ function initializeCauses(root) {
         }
 
         for (const cause of currentCauses) {
-            const item = document.createElement('div');
-            item.className = 'preference-item';
-            item.innerHTML = `
-                <span class="preference-name">${cause.nome_causa}</span>
-                <button type="button" class="preference-remove" data-remove-cause="${cause.causa_id}" aria-label="Remover ${cause.nome_causa}">×</button>
-            `;
-            list.appendChild(item);
+            list.append(preferenceItem(cause.nome_causa, 'data-remove-cause', cause.causa_id));
         }
 
         list.querySelectorAll('[data-remove-cause]').forEach(button => {

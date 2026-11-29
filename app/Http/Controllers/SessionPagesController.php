@@ -211,13 +211,14 @@ final class SessionPagesController extends Controller
         /** @var Pessoa $account */
         $account = $request->attributes->get('web_account');
 
-        return view('perfil.editar-perfil', ['accountFields' => [
-            'Nome' => $account->nm_pessoa,
-            'E-mail' => $account->email_pessoa,
-            'Telefone' => $account->tele_pessoa,
-            'Cidade' => $account->cidade_pessoa,
-            'UF' => $account->uf_pessoa,
-        ]]);
+        return view('perfil.editar-perfil', [
+            'accountFields' => ['Nome' => $account->nm_pessoa],
+            'editableData' => $account->only([
+                'email_pessoa', 'tele_pessoa', 'cep_pessoa', 'logradouro_pessoa',
+                'compl_pessoa', 'bairro_pessoa', 'cidade_pessoa', 'uf_pessoa',
+            ]),
+            'photoUrl' => app(ManagedImageStorage::class)->publicUrl($account),
+        ]);
     }
 
     public function preferences(Request $request)
@@ -232,13 +233,14 @@ final class SessionPagesController extends Controller
         /** @var Ong $account */
         $account = $request->attributes->get('web_account');
 
-        return view('ong.editar_ong', ['accountFields' => [
-            'Nome da organização' => $account->nome_fantasia,
-            'E-mail' => $account->email_ong,
-            'CNPJ' => $account->cnpj_ong,
-            'Localidade' => implode(', ', array_filter([$account->cidade_ong, $account->uf_ong])),
-            'Descrição' => $account->descricao_ong,
-        ]]);
+        return view('ong.editar_ong', [
+            'accountFields' => ['Nome fantasia' => $account->nome_fantasia, 'CNPJ' => $account->cnpj_ong],
+            'editableData' => $account->only([
+                'descricao_ong', 'email_ong', 'tel_ong', 'cep_ong', 'logradouro_ong',
+                'bairro_ong', 'cidade_ong', 'uf_ong', 'site_url_ong',
+            ]),
+            'photoUrl' => app(ManagedImageStorage::class)->publicUrl($account),
+        ]);
     }
 
     private function personPreferences(Pessoa $account): array
