@@ -14,6 +14,8 @@ import { initializePersonValidation } from './modules/person-validation.js';
 import { initializePersonSponsorship } from './modules/person-sponsorship.js';
 import { initializeOrganizerPromotion } from './modules/organizer-promotion.js';
 import { initializeOrganizerEvents } from './modules/organizer-events.js';
+import { initializeAccountProfile } from './modules/account-profile.js';
+import { initializeAccountPreferences } from './modules/account-preferences.js';
 import './navigation-accessibility.js';
 import '../css/components/accessibility.css';
 
@@ -34,6 +36,8 @@ startApplication('identity', () => {
     initializePersonSponsorship();
     initializeOrganizerPromotion();
     initializeOrganizerEvents();
+    initializeAccountProfile();
+    initializeAccountPreferences();
 });
 
 // Conceal a cached document until the server has revalidated the current session.
