@@ -28,3 +28,7 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+/.qa-final-*/
+/docs/bloco-9/evidencias/qa-independente-luiz-miguel-*/
+/docs/bloco-9/evidencias/qa-revalidacao-luiz-miguel-*/
