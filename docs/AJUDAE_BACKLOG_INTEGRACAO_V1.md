@@ -149,6 +149,12 @@
 | Bloco 5.3 | HOMOLOGADO MANUALMENTE pelo usuário em 16/11/2026 | Equipe visual | Avaliações obrigatórias e opcionais, segurança, design |
 | Blocos 5.4–5.6 e 6 | A IMPLEMENTAR | Equipe visual | Relatórios, ZIP, homologação manual |
 
+### Bloco 10 · 29/11/2026
+
+- Fases 1–3 executadas em checkout isolado na branch local **integracao/ajudae-v1**, a partir de **74609bf**. Entradas **4fec7ee**, **18a4d3e**, **3d929d2** e **4e30811** com parecer local aprovado. [Auditoria pré-merge](bloco-10/AUDITORIA_PRE_MERGE.md)
+- Resolução de dois conflitos textuais e revisão dos sete caminhos compartilhados. Recuperação funcional de perfil, preferências e regressões em **78c20bc**, com normalização posterior de whitespace. [Mapa de conflitos](bloco-10/MAPA_DE_CONFLITOS.md)
+- Fase 4 pendente de autorização para ambiente descartável. A contenção externa continua a bloquear publicação. O plano registra as verificações locais e os pré-requisitos para MySQL e navegador. [Plano de integração](bloco-10/PLANO_DE_INTEGRACAO.md) · [Pendências A–E](bloco-10/PENDENCIAS_V1.md)
+
 ## G. Referências documentais no repositório
 
 - `AGENTS.md` (leitura obrigatória e regras RN001–RN034).
