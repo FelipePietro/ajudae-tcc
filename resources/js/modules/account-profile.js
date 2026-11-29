@@ -3,7 +3,7 @@ import { requestJson } from '../core/http.js';
 /**
  * Módulo de integração para perfil privado de Pessoa e ONG.
  * Bloco 9 - João Pedro - Tarefa 1 e 2
- * 
+ *
  * Endpoints consumidos:
  * - GET /conta/pessoa/dados
  * - PATCH /conta/pessoa/{id}/dados
@@ -160,13 +160,13 @@ function initializePersonProfileEdit(root) {
         try {
             const formData = new FormData(form);
             const body = {};
-            
+
             // Coleta apenas campos permitidos para edição
             const allowedFields = [
                 'email_pessoa', 'tele_pessoa', 'cep_pessoa', 'logradouro_pessoa',
                 'compl_pessoa', 'cidade_pessoa', 'bairro_pessoa', 'uf_pessoa'
             ];
-            
+
             for (const field of allowedFields) {
                 if (formData.has(field)) {
                     const value = formData.get(field);
@@ -183,7 +183,7 @@ function initializePersonProfileEdit(root) {
             });
 
             showMessage(feedback, message || 'Dados atualizados com sucesso.', 'success');
-            
+
             // Atualiza campos no formulário com dados retornados
             if (data) {
                 for (const [key, value] of Object.entries(data)) {
@@ -254,7 +254,7 @@ function initializePersonPhotoUpload(root) {
         const placeholder = root.querySelector('[data-photo-placeholder]');
         if (placeholder) placeholder.hidden = true;
         showMessage(feedback, `Selecionado: ${file.name}. Clique em Enviar.`, 'info');
-        
+
         if (uploadButton) uploadButton.hidden = false;
     });
 
@@ -281,7 +281,7 @@ function initializePersonPhotoUpload(root) {
 
             showMessage(feedback, message || 'Imagem atualizada com sucesso.', 'success');
             applyStoredPhoto(root, data?.url);
-            
+
             selectedFile = null;
             input.value = '';
             uploadButton.hidden = true;
@@ -316,7 +316,7 @@ function initializePersonPhotoUpload(root) {
             });
 
             showMessage(feedback, 'Imagem removida com sucesso.', 'success');
-            
+
             if (preview) {
                 preview.src = '';
                 preview.hidden = true;
@@ -367,13 +367,13 @@ function initializeOngProfileEdit(root) {
         try {
             const formData = new FormData(form);
             const body = {};
-            
+
             // Campos permitidos para edição de ONG
             const allowedFields = [
                 'descricao_ong', 'email_ong', 'tel_ong', 'cep_ong', 'logradouro_ong',
                 'bairro_ong', 'cidade_ong', 'uf_ong', 'site_url_ong', 'login_ong'
             ];
-            
+
             for (const field of allowedFields) {
                 if (formData.has(field)) {
                     const value = formData.get(field);
@@ -390,7 +390,7 @@ function initializeOngProfileEdit(root) {
             });
 
             showMessage(feedback, message || 'Dados atualizados com sucesso.', 'success');
-            
+
             if (data) {
                 for (const [key, value] of Object.entries(data)) {
                     const input = form.elements[key];
@@ -451,7 +451,7 @@ function initializeOngPhotoUpload(root) {
 
         selectedFile = file;
         showMessage(feedback, `Selecionado: ${file.name} (${(file.size / 1024).toFixed(1)} KiB)`, 'info');
-        
+
         if (uploadButton) uploadButton.hidden = false;
     });
 
@@ -472,12 +472,12 @@ function initializeOngPhotoUpload(root) {
             });
 
             showMessage(feedback, message || 'Imagem atualizada com sucesso.', 'success');
-            
+
             if (data?.url && preview) {
                 preview.src = data.url;
                 preview.hidden = false;
             }
-            
+
             if (removeButton) removeButton.hidden = false;
             selectedFile = null;
             input.value = '';
@@ -508,7 +508,7 @@ function initializeOngPhotoUpload(root) {
             });
 
             showMessage(feedback, 'Imagem removida com sucesso.', 'success');
-            
+
             if (preview) {
                 preview.src = '';
                 preview.hidden = true;

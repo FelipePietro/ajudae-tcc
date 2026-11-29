@@ -3,7 +3,7 @@ import { requestJson } from '../core/http.js';
 /**
  * Módulo de integração para catálogos e preferências.
  * Bloco 9 - João Pedro - Tarefa 4
- * 
+ *
  * Endpoints consumidos:
  * - GET /catalogos/habilidades
  * - GET /catalogos/recursos
@@ -76,7 +76,7 @@ function initializeSkills(root) {
         try {
             const { data } = await requestJson('/catalogos/habilidades');
             catalog = data?.data || data || [];
-            
+
             if (catalogSelect) {
                 catalogSelect.innerHTML = '<option value="">Selecione uma habilidade</option>';
                 for (const skill of catalog) {
@@ -103,7 +103,7 @@ function initializeSkills(root) {
 
     function renderSkills() {
         list.innerHTML = '';
-        
+
         if (currentSkills.length === 0) {
             list.innerHTML = '<p class="account-empty">Nenhuma habilidade cadastrada.</p>';
             return;
@@ -181,7 +181,7 @@ function initializeSkills(root) {
     }
 
     addButton?.addEventListener('click', addSkill);
-    
+
     // Carrega dados iniciais
     loadCatalog();
     loadCurrentSkills();
@@ -211,7 +211,7 @@ function initializeResources(root) {
         try {
             const { data } = await requestJson('/catalogos/recursos');
             catalog = data?.data || data || [];
-            
+
             if (catalogSelect) {
                 catalogSelect.innerHTML = '<option value="">Selecione um recurso</option>';
                 for (const resource of catalog) {
@@ -238,7 +238,7 @@ function initializeResources(root) {
 
     function renderResources() {
         list.innerHTML = '';
-        
+
         if (currentResources.length === 0) {
             list.innerHTML = '<p class="account-empty">Nenhum recurso cadastrado.</p>';
             return;
@@ -342,7 +342,7 @@ function initializeCauses(root) {
         try {
             const { data } = await requestJson('/catalogos/causas');
             catalog = data?.data || data || [];
-            
+
             if (catalogSelect) {
                 catalogSelect.innerHTML = '<option value="">Selecione uma causa</option>';
                 for (const cause of catalog) {
@@ -369,7 +369,7 @@ function initializeCauses(root) {
 
     function renderCauses() {
         list.innerHTML = '';
-        
+
         if (currentCauses.length === 0) {
             list.innerHTML = '<p class="account-empty">Nenhuma causa cadastrada.</p>';
             return;

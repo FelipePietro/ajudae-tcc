@@ -42,11 +42,11 @@
                 <div class="account-field">
                     <label for="{{ $field['key'] }}">{{ $field['label'] }}@if($field['required'])<span class="required">*</span>@endif</label>
                     @if($field['type'] === 'textarea')
-                        <textarea id="{{ $field['key'] }}" name="{{ $field['key'] }}" 
+                        <textarea id="{{ $field['key'] }}" name="{{ $field['key'] }}"
                                   @if(isset($field['maxlength'])) maxlength="{{ $field['maxlength'] }}" @endif
                                   rows="3">{{ $editableData[$field['key']] ?? '' }}</textarea>
                     @else
-                        <input type="{{ $field['type'] }}" id="{{ $field['key'] }}" name="{{ $field['key'] }}" 
+                        <input type="{{ $field['type'] }}" id="{{ $field['key'] }}" name="{{ $field['key'] }}"
                                value="{{ $editableData[$field['key']] ?? '' }}"
                                @if(isset($field['maxlength'])) maxlength="{{ $field['maxlength'] }}" @endif
                                @if($field['required']) required @endif>

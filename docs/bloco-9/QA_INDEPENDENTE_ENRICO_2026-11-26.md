@@ -150,4 +150,3 @@ A atualização pontual proposta para `AGENTS.md` é registrar o contrato D02/D0
 ### Decisões para você responder
 
 Nenhuma.
-

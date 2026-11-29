@@ -39,7 +39,7 @@
             @foreach($editableFields as $field)
                 <div class="account-field">
                     <label for="{{ $field['key'] }}">{{ $field['label'] }}@if($field['required'])<span class="required">*</span>@endif</label>
-                    <input type="{{ $field['type'] }}" id="{{ $field['key'] }}" name="{{ $field['key'] }}" 
+                    <input type="{{ $field['type'] }}" id="{{ $field['key'] }}" name="{{ $field['key'] }}"
                            value="{{ $editableData[$field['key']] ?? '' }}"
                            @if(isset($field['maxlength'])) maxlength="{{ $field['maxlength'] }}" @endif
                            @if($field['required']) required @endif>
