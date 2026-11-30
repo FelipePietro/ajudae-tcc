@@ -10,11 +10,11 @@ use App\Models\Pessoa;
 use App\Services\DocumentoStorage;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class DocumentoPessoaController extends Controller

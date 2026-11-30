@@ -124,6 +124,7 @@ class JustificativaParticipacaoService
             'desistente' => $inscricao->desistiu_em !== null && ! $inscricao->desistencia_sem_penalidade,
             default => false,
         };
+
         return $elegivel ? null : 'A inscrição não possui ausência ou desistência sujeita a justificativa.';
     }
 }

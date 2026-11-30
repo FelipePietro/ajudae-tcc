@@ -16,7 +16,7 @@ class AntecedentesController extends Controller
     public function meus(Request $request, AntecedentesService $service)
     {
         if (! $request->user() instanceof Pessoa) {
-            throw new AuthorizationException();
+            throw new AuthorizationException;
         }
 
         return ApiResponse::success($service->situacao($request->user()));
