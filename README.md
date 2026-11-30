@@ -4,8 +4,8 @@
 
 ### Conectando pessoas, organizações e oportunidades de voluntariado.
 
-[![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
-[![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![REST API](https://img.shields.io/badge/API-REST-success)]()
 [![Sanctum](https://img.shields.io/badge/Auth-Laravel%20Sanctum-blue)](https://laravel.com/docs/sanctum)
@@ -49,7 +49,7 @@ A arquitetura do projeto segue o padrão RESTful.
                           │
                           │ HTTP/HTTPS
                           ▼
-                REST API (Laravel 11)
+                REST API (Laravel 13)
                           │
                           ▼
              Laravel Sanctum (Autenticação)
@@ -231,7 +231,7 @@ As funcionalidades abaixo fazem parte do roadmap do projeto.
 ## Backend
 
 - PHP 8+
-- Laravel 11
+- Laravel 13
 - Laravel Sanctum
 - Composer
 
@@ -348,49 +348,7 @@ Gerenciar Evento
 
 # ⚙️ Instalação
 
-Clone o repositório
-
-```bash
-git clone https://github.com/SEU-USUARIO/ajudae-api.git
-```
-
-Entre na pasta
-
-```bash
-cd ajudae-api
-```
-
-Instale as dependências
-
-```bash
-composer install
-```
-
-Copie o arquivo de configuração
-
-```bash
-cp .env.example .env
-```
-
-Configure as credenciais do banco de dados no arquivo `.env`.
-
-Execute as migrations
-
-```bash
-php artisan migrate
-```
-
-Gere a chave da aplicação
-
-```bash
-php artisan key:generate
-```
-
-Inicie o servidor
-
-```bash
-php artisan serve
-```
+Siga o [guia de instalação local](docs/instalacao.md) para requisitos, configuração a partir de .env.example, instalação pelos lockfiles, migrations e build.
 
 ---
 
@@ -417,6 +375,8 @@ Toda a comunicação será realizada através desta API REST.
 ---
 
 # 📚 Documentação
+
+A referência técnica vigente está em [Interface Web e API Bearer](docs/api.md).
 
 A documentação completa dos endpoints encontra-se nas próximas seções deste README.
 
@@ -1749,7 +1709,9 @@ php artisan migrate
 
 ---
 
-## Recriar banco de dados
+## Recriar banco de dados descartável
+
+Use somente em schema de teste isolado e previamente verificado.
 
 ```bash
 php artisan migrate:fresh
@@ -1768,10 +1730,10 @@ php artisan optimize:clear
 ## Excluir contas pendentes
 
 ```bash
-php artisan app:excluir-contas-pendentes
+php artisan app:excluir-contas-pendentes --dry-run
 ```
 
-Este comando realiza a exclusão definitiva de contas cujo período de carência expirou.
+A opção de simulação lista contas elegíveis sem executar a exclusão definitiva.
 
 ---
 
