@@ -6,6 +6,15 @@
 >
 > **Autoridade:** instrução explícita atual do usuário > regras de negócio oficiais + decisões posteriores aprovadas > contratos e testes existentes > este resumo > exemplos e fixtures. Ao encontrar contradição, **registre-a e não invente solução silenciosa**.
 
+## Diretriz permanente — Escopo congelado
+
+A documentação acadêmica do TCC está concluída. O escopo funcional, a arquitetura, as regras de negócio e o modelo de dados do Ajudaê estão congelados. Leia a [diretriz integral](docs/bloco-10/DIRETRIZ_CONGELAMENTO_ESCOPO.md) antes de planejar alterações. O congelamento prevalece sobre permissões anteriores de expansão ou mudança estrutural.
+
+- Corrija defeitos comprovados e conclua a integração de funcionalidades existentes aos contratos aprovados. Preserve o comportamento documentado. Testes, infraestrutura de QA e execução de migrations existentes e aprovadas em ambiente descartável continuam autorizados conforme o escopo de cada rodada.
+- Funcionalidades apenas documentadas, ausentes, propostas ou mantidas no backlog ficam registradas para decisão. D06–D10 permanecem abertas e não autorizam implementação. Preserve as decisões aprovadas.
+- Qualquer alteração estrutural exige autorização específica. Reproduza o defeito, apure a causa, procure alternativas na estrutura atual, documente o impacto e apresente a menor mudança possível. Prossiga com as pendências independentes.
+- A Fase 9 passa a tratar de conformidade funcional e documental, estabilização e fechamento da V1.
+
 ## 0. Protocolo obrigatório de início de CADA NOVA SESSÃO
 
 1. Ler este `AGENTS.md` do começo ao fim e os `AGENTS.md` mais específicos, caso existam. Se houver um `agents.mk`, considere-o cópia auxiliar, não substituto do arquivo reconhecido pelo Codex.
