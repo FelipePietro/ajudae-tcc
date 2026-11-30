@@ -172,3 +172,8 @@
 - `docs/bloco-visual-5-1-matriz-regras.md`, `docs/bloco-visual-5-2-matriz-regras.md`, `docs/bloco-visual-5-3-matriz-regras.md`.
 
 **Regra de manutenção:** toda nova decisão, divergência, falha de segurança, lacuna de contrato, pendência descoberta ou homologação de bloco deve atualizar este arquivo e a RN aplicável. Não remover itens por mera conclusão visual; somente registrar conclusão após evidência de integração real.
+
+### Bloco 10 · Fase 7 e preparação da Fase 7.5 · 29/11/2026
+
+- A homologação em navegador confirmou a jornada Evento → candidatura → participação → XP → certificado, QA-R01/R02 e QA-01 a QA-06 no recorte registrado. [Homologação](bloco-10/HOMOLOGACAO_NAVEGADOR.md) · [Resultados](bloco-10/RESULTADOS_TESTES.md)
+- A Fase 7.5 é obrigatória antes da consolidação na dev. A preparação autorizada abrange inventário, auditoria de autoria e proposta de higienização. A execução das remoções depende de autorização específica, e a publicação permanece condicionada à confirmação de contenção do P0 externo. [Diretriz](bloco-10/DIRETRIZ_HIGIENIZACAO.md)

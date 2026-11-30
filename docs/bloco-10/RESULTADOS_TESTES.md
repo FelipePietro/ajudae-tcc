@@ -61,3 +61,22 @@ A [matriz de regras](MATRIZ_RN001_RN034.md) registra 23 regras validadas no reco
 Nenhuma decisão nova bloqueia a Fase 7. Antes de publicação, a equipe proprietária precisa confirmar a contenção P0 externa, homologar o armazenamento externo e deliberar sobre as pendências de produto, incluindo CP-03 e PA-04. A migração dos certificados já emitidos em schema legado depende de plano assistido se houver esses dados no ambiente de destino.
 
 A revisão do delta antes do encerramento confirmou aderência à [diretriz permanente de congelamento](DIRETRIZ_CONGELAMENTO_ESCOPO.md). Ela foi armazenada na branch isolada e vinculada ao `AGENTS.md`. A Fase 9 fica definida como conformidade funcional e documental, estabilização e fechamento da V1.
+
+## Fase 7 — Regressão final e navegador · 29/11/2026
+
+Os resultados abaixo foram executados novamente sobre a árvore funcional `b106c19`, em PHP 8.4.28. PHPUnit integrado e demonstrativo usaram a instância descartável `127.0.0.1:33452`, schema `ajudae_b10_browser_suite`, com seleção dos grupos de testes usada nas Fases 4–6.
+
+| Verificação | Resultado |
+| --- | --- |
+| PHPUnit integrado | 277 aprovados, 3.414 asserções, zero falhas. 293.430 ms. |
+| PHPUnit demonstrativo | 91 aprovados, 3.631 asserções, zero falhas. 106.462 ms. |
+| Node | `node --test --test-isolation=none --test-concurrency=1` nos arquivos de `tests/Frontend`. 108 aprovados, zero falhas e ignorados. 14.703 ms. |
+| Navegador | 26 cenários distintos aprovados em Edge 158 e MySQL na porta 33451. Percursos repetidos foram contados uma vez. |
+| Build | `npm run build`, Vite 8.4.0, 48 módulos. Manifesto com SHA-256 idêntico ao usado no navegador. |
+| Blade, Pint e Composer | `artisan view:cache`, Pint no delta PHP acumulado e `composer check-platform-reqs` aprovados. |
+| Sintaxe e rotas | 66 PHP e 19 JavaScript sem erros. 356 rotas integradas, 251 demonstrativas e 173 API em cada modo. |
+| Git | `git fsck --strict --no-dangling` e `git diff --check` aprovados. |
+
+O upgrade legado e os ensaios simultâneos permanecem documentados nas Fases 4–6. A presente rodada revalidou idempotência, critérios de seleção, autorização e persistência pelas jornadas descritas. Os dados, a configuração e as evidências brutas de QA foram mantidos fora do repositório. [Homologação em navegador](HOMOLOGACAO_NAVEGADOR.md)
+
+O servidor Laravel e as duas instâncias MySQL desta rodada foram desligados. Os PIDs 9152, 19096 e 17616 deixaram de existir e as portas 8820, 33451 e 33452 ficaram sem listeners. Datadirs e evidências locais foram preservados.

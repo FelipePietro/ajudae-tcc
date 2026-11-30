@@ -30,3 +30,16 @@ A lacuna CP-03 permanece trabalho de produto. A inspeção de `routes/console.ph
 ## Revisão pela diretriz de congelamento
 
 O diff entre `46d4a18` e o candidato funcional foi revisado após o recebimento da [diretriz permanente](DIRETRIZ_CONGELAMENTO_ESCOPO.md). A limpeza opcional usa a nulabilidade existente de `compl_pessoa`. Os três novos testes exercitam módulos existentes. O Pint e a limpeza de código inativo preservam as views e contratos. A rodada preservou as migrations rastreadas, rotas, Models, relacionamentos e regras vigentes. As alterações realizadas cabem no escopo congelado.
+
+## Fase 7 · 29/11/2026
+
+Foram investigadas interrupções de navegação, seletores de controles dinâmicos, estado compartilhado de fixtures, semântica de CSRF do Laravel e formato JSON das sessões de QA. O reteste isolado encerrou os 26 cenários definidos no roteiro. Zero defeitos funcionais novos reproduzidos e zero correções de aplicação nesta rodada.
+
+| Ocorrência de verificação | Diagnóstico e resolução |
+| --- | --- |
+| Perfil, revisão administrativa e promoção | O roteiro procurava campos de identidade não projetados, elementos ocultos das abas e um seletor anterior à recarga de uma fila. O reteste percorreu as abas e aguardou o controle renderizado. |
+| CSRF e expiração | Laravel aceita a origem do próprio navegador pelo metadado Fetch. A requisição sem demonstração de origem e sem token retornou 419. Para testar inatividade, foi ajustado somente o timestamp na sessão JSON sintética recém-criada. |
+| Candidatura e revalidação | O rádio não carrega ID em `value`, que vem do catálogo da agenda. A troca de responsável havia devolvido a fixture à reanálise, conforme regra existente. Reaprovada pela UI antes do reteste público. |
+| Recuperação de resposta | O roteiro descartou a resposta após o compromisso real no MySQL; a repetição isolada confirmou o replay local e o fallback de sessão. |
+
+A lacuna CP-03 e a diferença entre o apêndice acadêmico consultado e a tabela de idempotência continuam como pendências documentais e de produto. [Evidências sanitizadas](HOMOLOGACAO_NAVEGADOR.md)

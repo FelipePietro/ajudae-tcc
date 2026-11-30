@@ -41,3 +41,9 @@ A Fase 4 depende de autorização expressa para criar instância e schema descar
 4. Tratar autorização de publicação separadamente, após comprovar contenção P0, validar o candidato e aprovar o plano de rollback.
 
 As migrations, seeders, testes com `RefreshDatabase`, testes integrados de persistência, concorrência e homologação em navegador permanecem pendentes. O MySQL principal, Railway, credenciais externas e referências remotas ficaram fora da execução.
+
+## Fase 7.5 — Higienização, segurança e preparação do repositório
+
+A Fase 7.5 é obrigatória após o GO da homologação em navegador e antes da consolidação na dev. A autorização atual, condicionada ao GO, abrange inventário, auditoria de referências e autoria, triagem de segurança e proposta de preservação, arquivamento e remoção. A execução de exclusões exige aprovação específica do proprietário após a revisão desses entregáveis.
+
+Consulte a [diretriz permanente de higienização](DIRETRIZ_HIGIENIZACAO.md). Durante a homologação, os relatórios e as evidências permanecem disponíveis para diagnóstico e rastreabilidade.

@@ -91,3 +91,10 @@ O candidato passou pela suíte MySQL, HTTP local e concorrência em instâncias 
 O parecer GO se limita à Fase 7. Publicação depende da contenção P0 externa e das etapas posteriores de homologação e autorização.
 
 A [diretriz permanente de congelamento](DIRETRIZ_CONGELAMENTO_ESCOPO.md) delimita o tratamento das pendências. Funcionalidades ausentes ficam para decisão. A próxima fase de fechamento será de conformidade e estabilização.
+
+## Fase 7 e preparação da Fase 7.5 · 29/11/2026
+
+- ID-01 a ID-04, PF-01 e PF-02, EV-01 a EV-04, PA-01 a PA-03 e CP-01 a CP-04 receberam evidência de navegador nos recortes descritos no [relatório da Fase 7](HOMOLOGACAO_NAVEGADOR.md). Apadrinhamento e algumas variações de participação continuam com cobertura complementar nas suítes anteriores.
+- PF-03 foi exercitada com uma concessão de XP, ranking e certificado no Evento da jornada. PF-04 e D07–D10 preservam os encaminhamentos anteriores.
+- ID-05, PA-04, CP-03 e CP-05 continuam em aberto. A contenção do incidente externo P0, o armazenamento externo, a versão oficial do TCC e o tratamento das divergências acadêmicas precisam de confirmação.
+- A Fase 7 recebeu GO local para preparar a Fase 7.5. A [diretriz permanente](DIRETRIZ_HIGIENIZACAO.md) exige inventário e aprovação específica antes de qualquer remoção e antes da consolidação na dev.

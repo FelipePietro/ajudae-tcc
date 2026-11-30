@@ -40,3 +40,20 @@
 | RN032 | LGPD, privacidade e acesso | Projeções mínimas, autorização de titular, documentos privados. `/conta/privacidade/solicitacoes`, `/admin/solicitacoes-lgpd/*`. `PrivacyRequests`, `DocumentoPessoaPolicy`, `PessoaPolicy`. | Bloco81PrivacyNotificationsTest, Bloco9WebDocumentReviewTest, IntegratedNavigationTest, HTTP de perfil/LGPD | **Corrigida e retestada** | PF-01/02 e CP-04/05. Limpeza do campo opcional corrigida e persistida. Retenção externa e minimização em todas as jornadas ainda requerem homologação. |
 | RN033 | Exclusão de conta | Pedido reversível, revogação e preservação histórica. `/conta/exclusao`. `AccountDeletion`, `AccountAccess`. | Bloco9WebAccountOperationsTest, ExclusaoContasPendentesSchedulerTest, HTTP de exclusão reversível | **Parcialmente validada** | CP-04/05. Corte de sete dias e dry-run no recorte. Anonimização e exclusão definitiva fora da rodada. |
 | RN034 | Auditoria e integridade | Autor, recurso, decisão e integridade transacional. `admin_log`, `/admin/log-acoes/dados`. Services de operação, `AdminMiddleware`. | IntegrityHistoryTest, AuthorizationAdminTest, Bloco9WebDocumentReviewTest, corridas e HTTP LGPD | **Parcialmente validada** | PA-03, CP-04. Recortes de documento, fechamento e decisão. Auditoria integral externa segue pendente. |
+
+## Evidência complementar da Fase 7 · 29/11/2026
+
+Os contratos, implementações, classificações e decisões na matriz acima continuam aplicáveis. A tabela indica o recorte de interface com nova evidência, sem ampliar o alcance das classificações.
+
+| RN | Resultado de navegador | Pendência preservada |
+| --- | --- | --- |
+| RN001–RN003 | Cadastro, estado pendente, upload e revisão autorizada, expiração da atribuição e download auditado. | S3, retenção e expurgo seguem homologação externa. |
+| RN004–RN005 | Código de indicação emitido e revogado por padrinho elegível. | O aceite concorrente foi coberto nas Fases 4–6. D10 requer homologação complementar. |
+| RN006–RN009 | Capacidades isoladas, promoção, vínculo, bloqueio com responsabilidade ativa, aprovação institucional. | Escopo do diretório administrativo em PA-04. |
+| RN010–RN013 | Titularidade institucional, designação, publicação, reanálise e ajustes parciais com segundos. Duas Agendas próprias, uma vazia encerrada. | Casos de reanálise e cancelamento têm evidência adicional nas suítes. |
+| RN014–RN017 | Agenda elegível, carta opcional, seleção humana, última vaga, compatibilidade distinta e histórico. | Ramo de desistência mantém evidência da suíte anterior. |
+| RN018–RN024 | Presença, monitoria pós-fechamento com justificativa, avaliação pelo gestor e encerramentos persistidos. | Ausência, justificativas e avaliação facultativa permanecem cobertas nos recortes automatizados. Lembrete CP-03. |
+| RN025–RN030 | Uma concessão de XP, tela de ranking, certificado único e verificação minimizada. | D07–D09 e regras de campanhas e confiabilidade mantêm o escopo já registrado. |
+| RN031–RN034 | Isolamento por tipo e ID em avisos, leitura e remoção, decisão LGPD, exclusão reversível, revogação e autoria de download. | Retenção externa, anonimização definitiva, expurgo e CP-03 seguem pendentes. |
+
+[Homologação em navegador](HOMOLOGACAO_NAVEGADOR.md)
