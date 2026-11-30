@@ -170,7 +170,9 @@ function initializePersonProfileEdit(root) {
             for (const field of allowedFields) {
                 if (formData.has(field)) {
                     const value = formData.get(field);
-                    if (value !== null && value !== '') {
+                    if (field === 'compl_pessoa' && value === '') {
+                        body[field] = null;
+                    } else if (value !== null && value !== '') {
                         body[field] = value;
                     }
                 }
@@ -189,7 +191,7 @@ function initializePersonProfileEdit(root) {
                 for (const [key, value] of Object.entries(data)) {
                     const input = form.elements[key];
                     if (input && value !== undefined) {
-                        input.value = value;
+                        input.value = value ?? '';
                     }
                 }
             }
