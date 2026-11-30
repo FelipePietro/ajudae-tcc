@@ -155,6 +155,12 @@
 - Resolução de dois conflitos textuais e revisão dos sete caminhos compartilhados. Recuperação funcional de perfil, preferências e regressões em **78c20bc**, com normalização posterior de whitespace. [Mapa de conflitos](bloco-10/MAPA_DE_CONFLITOS.md)
 - Fase 4 pendente de autorização para ambiente descartável. A contenção externa continua a bloquear publicação. O plano registra as verificações locais e os pré-requisitos para MySQL e navegador. [Plano de integração](bloco-10/PLANO_DE_INTEGRACAO.md) · [Pendências A–E](bloco-10/PENDENCIAS_V1.md)
 
+### Bloco 10 · Fases 4–6 · 29/11/2026
+
+- Persistência MySQL descartável, migrations de instalação e upgrade, HTTP local e seis ensaios concorrentes validados. Parecer **GO para a Fase 7**, limitado à homologação em navegador. [Ambiente](bloco-10/AMBIENTE_DESCARTAVEL.md) · [Migrations](bloco-10/VALIDACAO_MIGRATIONS.md) · [Resultados](bloco-10/RESULTADOS_TESTES.md)
+- A falha PF-02 foi corrigida e retestada. Os IDs anteriores, D06–D10 e as lacunas de publicação permanecem rastreáveis. [Registro de falhas](bloco-10/REGISTRO_DE_FALHAS.md) · [Matriz das RN](bloco-10/MATRIZ_RN001_RN034.md) · [Pendências](bloco-10/PENDENCIAS_V1.md)
+- Escopo, arquitetura, regras e modelo congelados. A Fase 9 passa a ser **conformidade funcional e documental, estabilização e fechamento da V1**. Funcionalidades ausentes e evoluções permanecem registradas para decisão, dentro da [diretriz permanente](bloco-10/DIRETRIZ_CONGELAMENTO_ESCOPO.md).
+
 ## G. Referências documentais no repositório
 
 - `AGENTS.md` (leitura obrigatória e regras RN001–RN034).

@@ -58,3 +58,36 @@
 | CP-05 · RN003/RN033 | D | Retenção e expurgo físico, anonimização definitiva e storage externo seguem para validação e autorização próprias. |
 
 D01–D05 permanecem como no contrato aprovado. D06–D10 ficam em suas frentes de decisão e homologação. O incidente de exposição é bloqueador de publicação e permanece no [parecer de segurança](AUDITORIA_PRE_MERGE.md). As referências funcionais são o [Catálogo Web](../bloco-9/CATALOGO_WEB.md), os [contratos de Eventos](../bloco-9/CONTRATOS_F2_EVENTOS.md) e os [contratos de participação](../bloco-9/CONTRATOS_PARTICIPACAO.md).
+
+## Reteste das Fases 4–6 · 29/11/2026
+
+O candidato passou pela suíte MySQL, HTTP local e concorrência em instâncias isoladas. A classificação abaixo mantém os IDs e as classes originais. A cobertura é detalhada na [matriz RN001–RN034](MATRIZ_RN001_RN034.md) e nos [resultados](RESULTADOS_TESTES.md).
+
+| ID | Estado após a rodada |
+| --- | --- |
+| ID-01 | Cadastro Pessoa e ONG, menoridade, duplicidade, status pendente, multipart privado e ausência de autenticação automática exercitados. Completar a jornada em navegador. |
+| ID-02 | Sessão tipada, CSRF, revogação por alteração de senha, logout e negação entre titulares retestados. Exercitar continuidade e expiração em navegação completa. |
+| ID-03 | Fluxos de validação e padrinho retestados. Inclui QA-R01/R02 e concorrência de aceite. |
+| ID-04 | Promoção, vínculos e escopo operacional aprovados nas suítes. Jornada integrada institucional na Fase 7. |
+| ID-05 | Recuperação pública das duas identidades e homologação de armazenamento externo permanecem antes da publicação. |
+| PF-01 | Correção histórica confirmada no HTML inicial dos dois perfis e em testes focais de carregamento. |
+| PF-02 | P1 corrigido e retestado. Complemento opcional pode ser limpo. Perfil, foto, preferências, titularidade e projeções exercitados. |
+| PF-03 | XP, confiabilidade, ranking e certificados passaram nas suítes de domínio. Concorrência de XP e certificado confirmada. Homologação complementar D07–D09 continua. |
+| PF-04 | Níveis, badges e retificação continuam como decisão ou evolução posterior. |
+| EV-01 | Criação idempotente concorrente aprovou uma intenção, um Evento, duas Agendas e um banner. Divergência retornou 409. |
+| EV-02 | QA-02/03/04/06 retestados nas suítes de eventos, participação e JavaScript. Caminho real da UI após perda de elegibilidade segue para Fase 7. |
+| EV-03 | Validação de capacidade por Agenda, seleção humana, reanálise, desistência e histórico retestados. Uma última vaga na corrida A. |
+| EV-04 | Instalação limpa, incremental, rollback focal, reaplicação, unicidade e FK validados. |
+| PA-01 | Presença, ausência, justificativas, fechamento, avaliação e D03 retestados. Jornadas completas e permissão operacional por UI seguem para homologação. |
+| PA-02 | QA-R01/R02 aprovados na suíte priorizada e por sessões HTTP reais. |
+| PA-03 | Granularidade das operações administrativas preservada. Retestar as filas completas na Fase 7. |
+| PA-04 | Diretório de usuários depende de decisão sobre escopo, dados mínimos e capacidade de administração. |
+| CP-01 | Cadastro, designação e moderação institucional no recorte automatizado. Fase 7 completa a jornada institucional. |
+| CP-02 | Isolamento da caixa por tipo e ID retestado no MySQL Web. Seleção, alteração, cancelamento, vínculos e validações têm cobertura funcional no recorte da suíte. |
+| CP-03 | Lembrete de Evento abandonado aguardando finalização continua lacuna de produto. |
+| CP-04 | Atribuição e conclusão de protocolo, separação de capacidades, auditoria e exclusão reversível validadas no recorte exercitado. |
+| CP-05 | Expurgo e anonimização definitiva, retenção externa e S3 permanecem fora da homologação local. |
+
+O parecer GO se limita à Fase 7. Publicação depende da contenção P0 externa e das etapas posteriores de homologação e autorização.
+
+A [diretriz permanente de congelamento](DIRETRIZ_CONGELAMENTO_ESCOPO.md) delimita o tratamento das pendências. Funcionalidades ausentes ficam para decisão. A próxima fase de fechamento será de conformidade e estabilização.
