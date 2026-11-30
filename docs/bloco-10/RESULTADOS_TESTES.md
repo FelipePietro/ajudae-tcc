@@ -80,3 +80,5 @@ Os resultados abaixo foram executados novamente sobre a árvore funcional `b106c
 O upgrade legado e os ensaios simultâneos permanecem documentados nas Fases 4–6. A presente rodada revalidou idempotência, critérios de seleção, autorização e persistência pelas jornadas descritas. Os dados, a configuração e as evidências brutas de QA foram mantidos fora do repositório. [Homologação em navegador](HOMOLOGACAO_NAVEGADOR.md)
 
 O servidor Laravel e as duas instâncias MySQL desta rodada foram desligados. Os PIDs 9152, 19096 e 17616 deixaram de existir e as portas 8820, 33451 e 33452 ficaram sem listeners. Datadirs e evidências locais foram preservados.
+
+Os logs dos dois MySQL registraram recebimento de SHUTDOWN, encerramento normal e Shutdown complete.

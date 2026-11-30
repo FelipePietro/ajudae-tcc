@@ -47,3 +47,6 @@ As migrations, seeders, testes com `RefreshDatabase`, testes integrados de persi
 A Fase 7.5 é obrigatória após o GO da homologação em navegador e antes da consolidação na dev. A autorização atual, condicionada ao GO, abrange inventário, auditoria de referências e autoria, triagem de segurança e proposta de preservação, arquivamento e remoção. A execução de exclusões exige aprovação específica do proprietário após a revisão desses entregáveis.
 
 Consulte a [diretriz permanente de higienização](DIRETRIZ_HIGIENIZACAO.md). Durante a homologação, os relatórios e as evidências permanecem disponíveis para diagnóstico e rastreabilidade.
+
+
+A preparação autorizada está disponível no [inventário](INVENTARIO_HIGIENIZACAO.md), no [plano de higienização](PLANO_HIGIENIZACAO.md) e na [auditoria de autoria](AUDITORIA_AUTORIA.md).
