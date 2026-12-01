@@ -7,6 +7,7 @@ use App\Models\Evento;
 use App\Policies\AgendaPolicy;
 use App\Policies\EventoPolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,6 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production')
+            && parse_url((string) config('app.url'), PHP_URL_SCHEME) === 'https') {
+            URL::forceScheme('https');
+        }
+
         if (config('identity.enabled')) {
             config([
                 'session.http_only' => true,
