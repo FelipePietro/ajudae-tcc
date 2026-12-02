@@ -59,7 +59,7 @@
             <select data-resources-catalog class="account-select">
                 <option value="">Selecione um recurso</option>
             </select>
-            <input type="text" data-resources-details placeholder="Detalhes (opcional)" maxlength="255" class="account-input">
+            <input type="text" data-resources-details placeholder="Detalhe do recurso (obrigatório)" aria-label="Detalhe do recurso" maxlength="255" required class="account-input">
             <x-botao-primario as="button" :href="null" type="button" data-resources-add size="sm">Adicionar</x-botao-primario>
         </div>
         <p data-resources-feedback role="status" class="account-hint mt-2"></p>

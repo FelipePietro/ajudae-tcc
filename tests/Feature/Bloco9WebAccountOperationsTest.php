@@ -8,6 +8,7 @@ use App\Models\CatEvento;
 use App\Models\Habilidade;
 use App\Models\Ong;
 use App\Models\Pessoa;
+use App\Models\Recurso;
 use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -79,6 +80,31 @@ final class Bloco9WebAccountOperationsTest extends TestCase
         $this->sessionFor($this->createOng('ativo'));
         $this->getJson('/conta/pessoa/dados')->assertForbidden();
         $this->getJson('/conta/ong/dados')->assertOk()->assertJsonMissingPath('data.rg_responsavel_ong_link');
+    }
+
+    public function test_detalhe_de_recurso_e_obrigatorio_e_persiste_ao_recarregar(): void
+    {
+        $person = $this->createPessoa();
+        $resource = Recurso::create([
+            'nome_recurso' => 'Ferramentas',
+            'descricao_recurso' => 'Ferramentas para as atividades.',
+        ]);
+        $this->sessionFor($person);
+
+        $this->get('/perfil/preferencias')->assertOk()->assertSee('Detalhe do recurso (obrigatório)');
+        $url = '/conta/pessoa/'.$person->getKey().'/recursos';
+        $body = ['recurso_id' => $resource->getKey()];
+
+        foreach (['', '   '] as $blank) {
+            $this->postJson($url, $body + ['detalhes_recurso' => $blank])
+                ->assertUnprocessable()->assertJsonValidationErrors('detalhes_recurso');
+        }
+
+        $this->assertDatabaseMissing('pessoa_recurso', $body + ['pessoa_id' => $person->getKey()]);
+        $this->postJson($url, $body + ['detalhes_recurso' => 'Disponível aos sábados'])->assertCreated();
+        $this->getJson('/conta/pessoa/preferencias')->assertOk()
+            ->assertJsonPath('data.recursos.0.pivot.detalhes_recurso', 'Disponível aos sábados');
+        $this->deleteJson($url.'/'.$resource->getKey())->assertNoContent();
     }
 
     public function test_documentos_e_reenvio_usam_o_titular_da_sessao_web(): void

@@ -65,7 +65,7 @@
 
             <a
                 href="/cadastro"
-                class="rounded-full bg-[#17392a]
+                class="public-nav-volunteer rounded-full bg-[#17392a]
                        px-5 py-2.5 font-medium text-white
                        transition hover:bg-[#0f2f22]"
             >
@@ -156,7 +156,7 @@
             <a
                 href="/cadastro"
                 class="flex items-center justify-center
-                       rounded-full bg-[#17392a]
+                       public-nav-volunteer rounded-full bg-[#17392a]
                        px-5 py-3 font-medium text-white"
             >
                 Me voluntariar

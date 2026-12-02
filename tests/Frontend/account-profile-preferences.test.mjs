@@ -125,12 +125,15 @@ test('preferências renderizam nomes e detalhes como texto e enviam a associaç�
     const list = element();
     list.querySelectorAll = () => [];
     const selector = element();
-    const details = { value: text };
+    let focused = false;
+    const details = { value: text, focus() { focused = true; } };
+    const feedback = {};
     let add;
     const inputs = {
         '[data-resources-list]': list,
         '[data-resources-catalog]': selector,
         '[data-resources-details]': details,
+        '[data-resources-feedback]': feedback,
         '[data-resources-add]': { addEventListener: (_, action) => { add = action; } },
     };
     const root = {
@@ -149,6 +152,16 @@ test('preferências renderizam nomes e detalhes como texto e enviam a associaç�
     const [resource] = list.children;
     assert.deepEqual(resource.children.slice(0, 2).map(item => item.textContent), [text, text]);
     selector.value = '8';
+    for (const value of ['', '   ']) {
+        details.value = value;
+        focused = false;
+        await add();
+        assert.equal(requests.filter(item => item.options.method === 'POST').length, 0);
+        assert.equal(feedback.textContent, 'Informe o detalhe do recurso.');
+        assert.equal(focused, true);
+    }
+
+    details.value = '  ' + text + '  ';
     await add();
 
     const [post] = requests.filter(item => item.options.method === 'POST');

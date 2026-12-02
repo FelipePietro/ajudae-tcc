@@ -263,6 +263,12 @@ function initializeResources(root) {
             return;
         }
 
+        if (!details) {
+            showMessage(feedback, 'Informe o detalhe do recurso.', 'error');
+            detailsInput?.focus();
+            return;
+        }
+
         if (currentResources.some(r => String(r.recurso_id) === String(resourceId))) {
             showMessage(feedback, 'Este recurso já está cadastrado.', 'error');
             return;
@@ -272,8 +278,7 @@ function initializeResources(root) {
         showMessage(feedback, 'Adicionando recurso…', 'info');
 
         try {
-            const body = { recurso_id: parseInt(resourceId, 10) };
-            if (details) body.detalhes_recurso = details.substring(0, 255);
+            const body = { recurso_id: parseInt(resourceId, 10), detalhes_recurso: details.substring(0, 255) };
 
             await requestJson(`/conta/pessoa/${personId}/recursos`, {
                 method: 'POST',

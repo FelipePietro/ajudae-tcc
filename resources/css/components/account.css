@@ -75,3 +75,5 @@ body.account-page{background:#f7f5ef;color:#233b2d;font-family:var(--font-outfit
     .preference-add-form select, .preference-add-form input { width: 100%; min-width: auto; }
     .account-avatar-large, .account-avatar-placeholder { width: 100px; height: 100px; }
 }
+
+.account-page a:is(.account-skip, .public-nav-volunteer){color:#fff}
